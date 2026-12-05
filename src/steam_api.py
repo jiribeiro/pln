@@ -15,7 +15,7 @@ USER_AGENT = (
 
 HEADERS = {"User-Agent": USER_AGENT}
 TIMEOUT = 20
-REQUEST_DELAY_SECONDS = 1.2
+REQUEST_DELAY_SECONDS = 3.0
 
 REVIEWS_URL_TEMPLATE = "https://store.steampowered.com/appreviews/{appid}"
 APPDETAILS_URL = "https://store.steampowered.com/api/appdetails"
@@ -30,17 +30,47 @@ def _now_iso() -> str:
 
 
 def _request_with_backoff(session: requests.Session, url: str, params: dict) -> requests.Response:
+    """Faz a requisição e recua diante de 429/503, falhas de rede, ou corpo
+    vazio/inválido — casos que aparecem com mais frequência em paginações
+    longas (dezenas de páginas seguidas)."""
     backoff = 5
-    for attempt in range(5):
-        response = session.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+    last_response = None
+    for attempt in range(6):
+        try:
+            response = session.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+        except requests.exceptions.RequestException:
+            time.sleep(backoff)
+            backoff *= 2
+            continue
+
+        if response.history and not response.url.startswith(url):
+            raise RuntimeError(
+                f"A Steam redirecionou a requisição a {url} para {response.url} "
+                "— provável limitação temporária do endpoint appreviews. Pare a "
+                "coleta e tente novamente mais tarde, com intervalo maior entre "
+                "requisições."
+            )
+
+        last_response = response
         if response.status_code in (429, 503):
             time.sleep(backoff)
             backoff *= 2
             continue
+
         response.raise_for_status()
+
+        try:
+            response.json()
+        except ValueError:
+            time.sleep(backoff)
+            backoff *= 2
+            continue
+
         return response
-    response.raise_for_status()
-    return response
+
+    if last_response is not None:
+        last_response.raise_for_status()
+    raise RuntimeError(f"Falha ao obter resposta válida de {url} após múltiplas tentativas.")
 
 
 def fetch_reviews_page(
@@ -73,6 +103,7 @@ def collect_reviews(
     language: str = "all",
     filter_: str = "recent",
     save_raw: bool = True,
+    request_delay_seconds: float = REQUEST_DELAY_SECONDS,
 ) -> list[dict]:
     session = requests.Session()
     out_dir = RAW_REVIEWS_DIR / str(appid)
@@ -84,9 +115,14 @@ def collect_reviews(
     page = 0
 
     while len(collected) < max_reviews:
-        payload = fetch_reviews_page(
-            session, appid, cursor=cursor, language=language, filter_=filter_
-        )
+        try:
+            payload = fetch_reviews_page(
+                session, appid, cursor=cursor, language=language, filter_=filter_
+            )
+        except Exception as exc:
+            print(f"[aviso] parando a coleta do appid {appid} na página {page} "
+                  f"após falha persistente: {exc}")
+            break
 
         if save_raw:
             record = {
@@ -120,7 +156,7 @@ def collect_reviews(
         cursor = next_cursor
         page += 1
 
-        time.sleep(REQUEST_DELAY_SECONDS)
+        time.sleep(request_delay_seconds)
 
     return collected[:max_reviews]
 

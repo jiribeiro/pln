@@ -1,0 +1,21 @@
+requests>=2.31
+pandas>=2.2
+jupyter>=1.1
+nbclient>=0.11
+ipykernel>=6.29
+tqdm>=4.66
+
+# Etapas seguintes (limpeza / pré-processamento e bônus de stemming/lematização)
+nltk>=3.9
+spacy>=3.7
+
+# Unidade 3 (representação de textos, similaridade, clustering, PCA)
+scikit-learn>=1.5
+matplotlib>=3.9
+gensim>=4.3
+
+# Unidade 4 (backend da aplicação RAG: FastAPI + API da Anthropic)
+fastapi>=0.115
+uvicorn>=0.32
+anthropic>=0.40
+python-dotenv>=1.0

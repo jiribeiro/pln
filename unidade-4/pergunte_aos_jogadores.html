@@ -1,0 +1,308 @@
+<title>Pergunte aos Jogadores</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1a1a; --muted:#595959; --border:#d0d0d0;
+    --accent:#1a5fb4; --accent-bg:#eef3fb;
+    --pos:#176b32; --neg:#9c2b1f; --card-bg:#fafafa;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1b1b; --fg:#e8e8e8; --muted:#b0b0b0; --border:#3a3a3a;
+      --accent:#6fa8f0; --accent-bg:#20314a;
+      --pos:#5bbf7f; --neg:#e08070; --card-bg:#242424;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1b1b; --fg:#e8e8e8; --muted:#b0b0b0; --border:#3a3a3a;
+    --accent:#6fa8f0; --accent-bg:#20314a;
+    --pos:#5bbf7f; --neg:#e08070; --card-bg:#242424;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    font-size:16px; line-height:1.5;
+    padding:20px 16px 60px;
+  }
+  .wrap{max-width:700px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:19px;margin:36px 0 10px;border-top:1px solid var(--border);padding-top:24px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin-top:0}
+  .meta{font-size:13px;color:var(--muted)}
+
+  textarea{
+    width:100%;font:inherit;font-size:15px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--border);border-radius:4px;padding:8px;resize:vertical;
+  }
+  button{
+    font:inherit;font-size:15px;padding:8px 18px;margin-top:8px;
+    background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;
+  }
+  button:disabled{opacity:.6;cursor:progress}
+  button.example{
+    background:var(--accent-bg);color:var(--accent);margin:4px 6px 0 0;padding:6px 10px;font-size:13px;
+  }
+
+  .answer-box{
+    margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:4px;background:var(--card-bg);
+  }
+  .answer-box .label{font-size:12px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .placeholder{color:var(--muted);font-style:italic}
+
+  .evidence-item{
+    border:1px solid var(--border);border-radius:4px;padding:10px;margin-top:8px;background:var(--card-bg);
+  }
+  .evidence-item .game{font-weight:bold;font-size:14px}
+  .tag{font-size:11px;border-radius:3px;padding:1px 6px;margin-left:6px}
+  .tag.pos{background:var(--accent-bg);color:var(--pos)}
+  .tag.neg{background:var(--accent-bg);color:var(--neg)}
+  .evidence-item .txt{font-size:14px;color:var(--muted);margin-top:4px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;border:1px solid var(--border);padding:6px 8px;vertical-align:top}
+  th{background:var(--card-bg)}
+  .yes{color:var(--pos);font-weight:bold}
+  .no{color:var(--muted)}
+
+  ul{padding-left:20px}
+  li{margin-bottom:8px}
+  footer{margin-top:40px;font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+
+  <h1>Pergunte aos Jogadores</h1>
+  <p class="sub">Busca + geração (RAG) sobre reviews reais da Steam de 5 jogos.</p>
+  <p class="meta">Trabalho da Unidade 4 — PLN — FURB — 2026/2 — Jonathan Ribeiro (00jonathan.ribeiro@gmail.com)</p>
+  <p class="meta">886 reviews no índice · 5 jogos · português e inglês · 87% recomendações positivas</p>
+
+  <h2>O problema</h2>
+  <p>
+    A proposta deste projeto (Unidade 1) previa uma tarefa de <b>agentes</b>: uma
+    pergunta em linguagem natural deveria gerar uma resposta combinando recuperação
+    de reviews relevantes e síntese por um modelo de linguagem (RAG, Aula 10). Essa
+    tarefa nunca tinha sido implementada. Esta página é essa implementação, na forma
+    mais simples possível: pergunta, busca, resposta.
+  </p>
+
+  <h2>Pergunte</h2>
+  <textarea id="question" rows="2" placeholder="Ex.: o que os jogadores acham dos hackers no CS2?"></textarea><br>
+  <button id="ask-btn" type="button">Perguntar</button>
+  <div id="chips"></div>
+
+  <div class="answer-box">
+    <div class="label">Resposta</div>
+    <div id="answer-text" class="placeholder">Clique em "Perguntar" para gerar uma resposta a partir das reviews recuperadas abaixo.</div>
+    <div class="meta" id="model-badge" hidden>Gerada por Claude (Anthropic), a partir dos trechos abaixo.</div>
+  </div>
+
+  <p class="meta" style="margin-top:16px">Reviews recuperadas (evidência):</p>
+  <div id="evidence"><p class="meta">Carregando índice de busca...</p></div>
+
+  <h2>Como funciona</h2>
+  <p>
+    1. A pergunta é tokenizada no navegador.
+    2. Cada review é pontuada por pesos TF-IDF pré-calculados (scikit-learn, em Python).
+    3. As reviews mais bem pontuadas são enviadas ao Claude, que gera a resposta
+    usando só esse conteúdo — sem conhecimento externo.
+  </p>
+  <table>
+    <caption class="meta" style="text-align:left">Técnicas da Unidade 4 utilizadas</caption>
+    <tr><th>Tecnologia</th><th>Usada?</th><th>Aplicação</th></tr>
+    <tr><td>LLMs e modelos de linguagem</td><td class="yes">Sim</td><td>Claude gera a resposta final a partir dos trechos recuperados</td></tr>
+    <tr><td>Prompt engineering</td><td class="yes">Sim</td><td>O prompt restringe a resposta ao conteúdo recuperado</td></tr>
+    <tr><td>RAG e recuperação</td><td class="yes">Sim</td><td>Busca por TF-IDF + geração condicionada aos trechos</td></tr>
+    <tr><td>Agentes e ferramentas</td><td class="no">Não</td><td>Fluxo de um passo só (buscar → gerar)</td></tr>
+    <tr><td>Modelos locais/quantizados</td><td class="no">Não</td><td>Inviável numa página web publicada</td></tr>
+    <tr><td>Multimodal</td><td class="no">Não</td><td>Só texto</td></tr>
+  </table>
+
+  <h2>Dados e limitações</h2>
+  <ul>
+    <li><b>Base:</b> 886 reviews em inglês da Steam (CS2, Stardew Valley, Rocket League, Among Us, It Takes Two), com pelo menos 5 palavras cada, sem duplicatas exatas — recorte de <code>reviews_clean.csv</code> da Etapa Prática 1.</li>
+    <li><b>Busca lexical, não semântica:</b> depende das mesmas palavras aparecerem na pergunta e na review. Um sinônimo não reconhecido não é recuperado.</li>
+    <li><b>A resposta só é tão boa quanto a busca:</b> por isso as reviews usadas ficam sempre visíveis, para conferência.</li>
+    <li><b>Risco de alucinação:</b> o prompt pede pra avisar quando não há evidência suficiente, mas isso não elimina o risco.</li>
+  </ul>
+
+  <h2>Discussão crítica</h2>
+  <ul>
+    <li><b>As técnicas avançadas trouxeram melhoria?</b> Sim — RAG resolve algo que a busca pura (Unidade 3) não resolvia: sintetizar uma resposta legível a partir de vários trechos.</li>
+    <li><b>Como a qualidade foi verificada?</b> Testando perguntas reais e conferindo se a resposta corresponde às reviews mostradas como evidência.</li>
+    <li><b>Limitações principais?</b> Busca lexical, corpus pequeno para alguns jogos, sem defesa contra prompt injection vindo do texto das reviews.</li>
+    <li><b>Próximos passos?</b> Busca semântica com embeddings, aumentar o corpus (coleta expandida pausada por limite de taxa da Steam), avaliação automática da fundamentação das respostas.</li>
+  </ul>
+
+  <footer>
+    <p><b>Uso de IA generativa:</b> página construída com apoio do Claude (Anthropic, modelo Claude Sonnet 5) como assistente de programação. Em uso, cada resposta da seção "Pergunte" é gerada ao vivo por um modelo Claude, chamado diretamente pela página.</p>
+    <p><b>Dados e código:</b> índice gerado em <code>unidade-4/02_indice_busca.ipynb</code>. Repositório: preencher link após publicação no GitHub.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var state = { index: null };
+  var EXAMPLES = [
+    "O que os jogadores falam sobre hackers e cheaters no CS2?",
+    "Vale a pena jogar Stardew Valley com amigos?",
+    "As pessoas recomendam It Takes Two?",
+    "Among Us ainda é divertido em 2026?"
+  ];
+  var STOPWORDS = new Set(("a a o os as de da do das dos em um uma para por com que e é ou se não "+
+    "the a an and or but for with that this is are was were be been of to in on at as it its "+
+    "i you he she we they game games play playing played steam valve cs2 cs").split(/\s+/));
+
+  function tokenize(text){
+    return (text || "").toLowerCase()
+      .replace(/[^a-zà-ÿ0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter(function(t){ return t.length >= 3 && !STOPWORDS.has(t); });
+  }
+
+  function score(doc, queryTokens){
+    var s = 0;
+    for (var i = 0; i < queryTokens.length; i++){
+      var w = doc.terms[queryTokens[i]];
+      if (w) s += w;
+    }
+    return s;
+  }
+
+  function retrieve(query, k){
+    if (!state.index) return [];
+    var qTokens = tokenize(query);
+    if (!qTokens.length) return [];
+    var scored = state.index.documents.map(function(d){ return { doc: d, s: score(d, qTokens) }; })
+      .filter(function(x){ return x.s > 0; })
+      .sort(function(a, b){ return b.s - a.s; });
+    return scored.slice(0, k || 5);
+  }
+
+  function escapeHtml(s){
+    return (s || "").replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
+  function renderEvidence(results){
+    var box = document.getElementById("evidence");
+    if (!results.length){
+      box.innerHTML = '<p class="meta">Nenhuma review bateu com essa pergunta. Tente outras palavras (português ou inglês).</p>';
+      return;
+    }
+    box.innerHTML = results.map(function(r){
+      var d = r.doc;
+      var tag = d.voted_up
+        ? '<span class="tag pos">recomendou</span>'
+        : '<span class="tag neg">não recomendou</span>';
+      return '<div class="evidence-item">' +
+        '<span class="game">' + escapeHtml(d.game) + '</span>' + tag +
+        '<div class="txt">"' + escapeHtml(d.text) + '"</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  function buildPrompt(query, results){
+    var trechos = results.map(function(r){
+      var d = r.doc;
+      return "[" + d.game + "] (" + (d.voted_up ? "recomendou" : "não recomendou") + "): \"" + d.text + "\"";
+    }).join("\n\n");
+    return "Pergunta de um usuário sobre reviews de jogos da Steam: \"" + query + "\"\n\n" +
+      "Trechos reais de reviews recuperados (use SOMENTE estes, não use conhecimento externo):\n\n" +
+      trechos + "\n\n" +
+      "Responda a pergunta em português do Brasil, em até 4 frases, citando trechos entre aspas " +
+      "quando ajudar. Se os trechos não derem informação suficiente para responder, diga isso " +
+      "claramente em vez de inventar uma resposta.";
+  }
+
+  async function ask(query){
+    var btn = document.getElementById("ask-btn");
+    var answerEl = document.getElementById("answer-text");
+    var badge = document.getElementById("model-badge");
+
+    var results = retrieve(query, 5);
+    renderEvidence(results);
+
+    if (!results.length){
+      answerEl.textContent = "Não encontrei reviews relevantes para essa pergunta no índice.";
+      answerEl.classList.add("placeholder");
+      badge.hidden = true;
+      return;
+    }
+
+    btn.disabled = true;
+    answerEl.textContent = "Gerando resposta...";
+    answerEl.classList.add("placeholder");
+    badge.hidden = true;
+
+    try {
+      var sample = await (window.claude && window.claude.use ? window.claude.use("sample") : Promise.resolve(null));
+      if (!sample){
+        answerEl.textContent = "Geração por IA indisponível nesta visualização — veja as reviews recuperadas acima como resposta direta à pergunta.";
+        answerEl.classList.add("placeholder");
+        return;
+      }
+      var result = await sample(buildPrompt(query, results));
+      answerEl.textContent = result.text;
+      answerEl.classList.remove("placeholder");
+      badge.hidden = false;
+    } catch (err) {
+      var msg = "Não foi possível gerar uma resposta agora.";
+      if (err && err.code === "rate_limited") msg = "Muitas perguntas em seguida — aguarde um instante e tente de novo.";
+      if (err && err.code === "not_granted") msg = "Geração por IA não autorizada nesta visualização.";
+      answerEl.textContent = msg;
+      answerEl.classList.add("placeholder");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderChips(){
+    var box = document.getElementById("chips");
+    box.innerHTML = EXAMPLES.map(function(ex, i){
+      return '<button type="button" class="example" data-example="' + i + '">' + escapeHtml(ex) + "</button>";
+    }).join("");
+    box.querySelectorAll(".example").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var ex = EXAMPLES[Number(btn.dataset.example)];
+        document.getElementById("question").value = ex;
+        ask(ex);
+      });
+    });
+  }
+
+  async function init(){
+    renderChips();
+    document.getElementById("ask-btn").addEventListener("click", function(){
+      var q = document.getElementById("question").value.trim();
+      if (q) ask(q);
+    });
+    document.getElementById("question").addEventListener("keydown", function(e){
+      if (e.key === "Enter" && !e.shiftKey){
+        e.preventDefault();
+        document.getElementById("ask-btn").click();
+      }
+    });
+
+    try {
+      var res = await fetch("search_index.json");
+      state.index = await res.json();
+    } catch (err) {
+      document.getElementById("evidence").innerHTML =
+        '<p class="meta">Não foi possível carregar o índice de busca (search_index.json).</p>';
+      return;
+    }
+
+    var first = EXAMPLES[0];
+    document.getElementById("question").value = first;
+    renderEvidence(retrieve(first, 5));
+  }
+
+  init();
+})();
+</script>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews de Jogos da Steam: Pôster PLN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-top: #1b2838;
+    --bg-bottom: #0e1621;
+    --panel: #16202d;
+    --panel-alt: #1e2d3d;
+    --strip: #2a475e;
+    --fg: #c7d5e0;
+    --fg-bright: #ffffff;
+    --fg-muted: #8f98a0;
+    --accent: #66c0f4;
+    --accent-dim: #4a7a99;
+    --green: #a4d007;
+    --green-dim: #6a8f1f;
+    --red: #e05d5d;
+    --red-dim: #8a3a3a;
+    --line: rgba(255, 255, 255, 0.08);
+    --mono: "Consolas", "SFMono-Regular", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 70%);
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: "Noto Sans", "Segoe UI", sans-serif;
+    line-height: 1.6;
+    padding: 0 0 4rem 0;
+  }
+
+  a { color: var(--accent); }
+  a:hover { color: #9fd8ff; }
+
+  header.hero {
+    background: linear-gradient(180deg, var(--strip) 0%, var(--bg-top) 100%);
+    color: var(--fg-bright);
+    padding: 3rem 1.5rem 2.25rem;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  header.hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    margin: 0 0 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  header.hero p {
+    margin: 0.25rem 0;
+    font-size: 1.05rem;
+    color: var(--fg);
+  }
+
+  header.hero .meta {
+    font-size: 0.95rem;
+    color: var(--fg-muted);
+    margin-top: 1rem;
+  }
+
+  header.hero a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  header.hero a:hover { text-decoration: underline; }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  section {
+    margin-top: 1.75rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--fg-bright);
+    background: var(--strip);
+    border-left: 4px solid var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.6rem 0.9rem;
+    margin: -1.5rem -1.75rem 1.25rem;
+    border-radius: 3px 3px 0 0;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 1.4rem 0 0.5rem;
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--accent-dim);
+  }
+
+  p { margin: 0.7rem 0; }
+
+  main ul {
+    margin: 0.7rem 0;
+    padding-left: 1.4rem;
+  }
+
+  main li {
+    margin: 0.35rem 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--strip);
+    color: var(--fg-bright);
+    font-weight: 700;
+  }
+
+  td { color: var(--fg); }
+
+  tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  figure {
+    margin: 1.2rem 0;
+    text-align: center;
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.75rem;
+  }
+
+  figure img {
+    max-width: 100%;
+    border-radius: 4px;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin-top: 0.6rem;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--accent);
+    background: var(--panel-alt);
+    margin: 0.8rem 0;
+    padding: 0.6rem 1rem;
+    color: var(--fg);
+    font-style: italic;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .example {
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+
+  .example .q {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+  }
+
+  .tag.pos { background: var(--green); color: #1c2600; }
+  .tag.neg { background: var(--red); color: #2a0a0a; }
+
+  .limitacao {
+    border-left: 4px solid var(--red);
+    background: rgba(224, 93, 93, 0.1);
+    padding: 0.8rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .limitacao b { color: #ff8f8f; }
+
+  code {
+    font-family: var(--mono);
+    background: var(--bg-bottom);
+    color: var(--green);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+    border: 1px solid var(--line);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--accent); }
+
+  .toc {
+    font-size: 0.92rem;
+    margin-top: 1.5rem;
+  }
+  .toc strong {
+    display: block;
+    color: var(--fg-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+  .toc li { margin: 0.3rem 0; break-inside: avoid; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Do Texto Bruto ao RAG: PLN em Reviews de Jogos da Steam</h1>
+  <p>Pôster digital · Trabalho da Unidade 4 (Etapa Final do Projeto)</p>
+  <p class="meta">
+    Jonathan Ilchemin Ribeiro · Processamento de Linguagem Natural · FURB, 2026/2<br>
+    Professor Maiko Rafael Spiess<br>
+    Repositório: <a href="https://github.com/jiribeiro/pln" target="_blank" rel="noopener">github.com/jiribeiro/pln</a>
+  </p>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <strong>Sumário</strong>
+    <ol>
+      <li><a href="#introducao">Introdução</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#dados">Dados e metodologia</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#rag">RAG com LLM: técnica avançada aplicada</a></li>
+      <li><a href="#discussao">Discussão e limitações</a></li>
+      <li><a href="#avaliacao">Avaliação crítica dos resultados</a></li>
+      <li><a href="#conclusoes">Conclusões</a></li>
+      <li><a href="#tecnicas">Quadro de técnicas avançadas</a></li>
+      <li><a href="#referencias">Referências e informações técnicas</a></li>
+    </ol>
+  </nav>
+
+  <section id="introducao">
+    <h2>1. Introdução</h2>
+    <p>
+      Reviews de jogos publicadas na Steam são um dado textual real, público e abundante:
+      cada jogador escreve livremente sobre sua experiência e já acompanha o texto com um
+      rótulo estruturado (recomendou / não recomendou), sem exigir anotação manual para
+      treinar modelos de sentimento. Ao mesmo tempo, é um corpus desafiador para PLN:
+      texto curto e informal, gírias, erros de digitação, censura automática de palavrões
+      pela própria plataforma (<code>♥♥♥♥</code>) e mistura real de idiomas (português do
+      Brasil e inglês).
+    </p>
+    <p>
+      Esse conjunto de características torna as reviews um bom banco de testes para
+      percorrer o pipeline completo de PLN, da coleta bruta até uma aplicação final com
+      modelos de linguagem de grande escala (LLMs), e observar, com dados reais, onde cada
+      técnica funciona bem e onde ela esbarra nas limitações do texto curto e informal.
+    </p>
+  </section>
+
+  <section id="objetivos">
+    <h2>2. Objetivos</h2>
+    <p>
+      Construir e avaliar criticamente um pipeline completo de PLN sobre reviews reais da
+      Steam: <strong>coleta</strong> → <strong>limpeza e pré-processamento</strong> →
+      <strong>representação de texto</strong> → <strong>modelagem</strong>
+      (clusterização, classificação, busca) → <strong>aplicação final com LLM</strong>
+      (geração aumentada por recuperação, RAG). Em cada etapa, o objetivo não foi só
+      produzir um resultado, mas entender e documentar por que cada técnica funcionou ou
+      falhou neste corpus específico.
+    </p>
+  </section>
+
+  <section id="dados">
+    <h2>3. Dados e metodologia</h2>
+
+    <h3>Coleta</h3>
+    <p>
+      2.000 reviews coletadas via <strong>Steam Web API</strong> (endpoints públicos
+      <code>appreviews</code> e <code>appdetails</code>, sem necessidade de chave), 400 por
+      jogo, de 5 jogos com perfis diferentes de gênero e modo de jogo: Counter-Strike 2,
+      Stardew Valley, Rocket League, Among Us e It Takes Two. Idiomas: português (Brasil) e
+      inglês. Coleta responsável, com User-Agent identificado, pausas entre chamadas,
+      backoff em erros e hash do <code>steamid</code> dos autores (minimização de dados
+      pessoais).
+    </p>
+
+    <h3>Limpeza e pré-processamento</h3>
+    <p>
+      Diagnóstico prévio identificou os ruídos reais da amostra (BBCode da Steam, HTML
+      entities, censura automática, reviews vazias ou duplicadas) antes de qualquer
+      transformação. Limpeza não destrutiva: <code>raw_text</code> preservado ao lado de
+      <code>clean_text</code>. Tokenização (NLTK), normalização, remoção de stopwords por
+      idioma. Como bônus, stemming (RSLP/Porter) e lematização (spaCy) foram implementados e
+      comparados lado a lado.
+    </p>
+
+    <h3>Representação de texto</h3>
+    <p>
+      Três representações comparadas sobre o mesmo corpus: <strong>Bag-of-Words</strong> e
+      <strong>TF-IDF</strong> (scikit-learn), e <strong>Word2Vec</strong> (gensim, Skip-gram,
+      treinado do zero neste corpus).
+    </p>
+
+    <h3>Modelagem</h3>
+    <p>Quatro frentes de modelagem, sobre o mesmo corpus:</p>
+    <ul>
+      <li><strong>Clusterização</strong> (K-Means, K=6) sobre cada representação.</li>
+      <li><strong>Classificação</strong> (Regressão Logística) do rótulo <code>voted_up</code>, já fornecido pela Steam, sem anotação manual.</li>
+      <li><strong>NER</strong> com spaCy.</li>
+      <li>Na Unidade 4, um <strong>índice de busca TF-IDF</strong> (886 documentos em inglês) servindo de base de recuperação para um pipeline de <strong>RAG</strong> com LLM (detalhado na seção 5).</li>
+    </ul>
+  </section>
+
+  <section id="resultados">
+    <h2>4. Resultados</h2>
+
+    <h3>Clusterização</h3>
+    <p>
+      Olhando só o número, o BoW "venceu" disparado no silhouette (0,752 contra 0,072 do
+      TF-IDF e 0,014 do Word2Vec), mas isso é enganoso: 98% das reviews do BoW caíram num
+      cluster só, e os outros cinco são 1-2 documentos isolados por magnitude (contagens
+      brutas não normalizadas). TF-IDF e Word2Vec produziram partições bem mais equilibradas.
+    </p>
+    <table>
+      <tr><th>Representação</th><th>Silhouette</th><th>Tamanhos dos 6 clusters</th></tr>
+      <tr><td>BoW</td><td>0,752 (artefato)</td><td>20, 1469, 2, 1, 1, 1</td></tr>
+      <tr><td>TF-IDF</td><td>0,072</td><td>92, 950, 83, 44, 290, 35</td></tr>
+      <tr><td>Word2Vec</td><td>0,014</td><td>631, 77, 44, 508, 73, 161</td></tr>
+    </table>
+    <p>
+      Mesmo com silhouette mais baixo, consideramos o <strong>TF-IDF a representação mais
+      representativa</strong>: um dos clusters concentra reclamações reais de
+      <em>cheaters</em> no CS2, coerência temática real que o número sozinho não mostra.
+    </p>
+    <div class="grid-2">
+      <figure>
+        <img src="data/processed/clustering_en_pca.png" alt="Projeção PCA 2D dos clusters de reviews em inglês">
+        <figcaption>Projeção PCA 2D dos clusters (TF-IDF + K-Means)</figcaption>
+      </figure>
+      <figure>
+        <img src="unidade-3/figuras_clustering_comparacao.png" alt="Comparação visual dos clusters entre BoW, TF-IDF e Word2Vec">
+        <figcaption>Comparação BoW × TF-IDF × Word2Vec</figcaption>
+      </figure>
+    </div>
+
+    <h3>Classificação</h3>
+    <p>
+      Alvo <code>voted_up</code>, treinado com Regressão Logística sobre cada representação:
+    </p>
+    <table>
+      <tr><th>Representação</th><th>Acurácia</th><th>F1 (negativa)</th><th>F1 (positiva)</th></tr>
+      <tr><td>BoW</td><td>0,873</td><td>0,568</td><td>0,925</td></tr>
+      <tr><td>TF-IDF</td><td>0,870</td><td>0,562</td><td>0,923</td></tr>
+      <tr><td>Word2Vec</td><td>0,779</td><td>0,459</td><td>0,861</td></tr>
+    </table>
+    <figure>
+      <img src="unidade-3/figura_matriz_confusao_tfidf.png" alt="Matriz de confusão do classificador TF-IDF" style="max-width: 420px;">
+      <figcaption>Matriz de confusão: classificador TF-IDF</figcaption>
+    </figure>
+    <p>
+      BoW e TF-IDF empatam no topo, à frente do Word2Vec: sentimento em review curta depende
+      de palavras isoladas fortes (<em>"cheater"</em>, <em>"love"</em>, <em>"laggy"</em>), que
+      BoW/TF-IDF capturam direto. A média de vetores do Word2Vec borra esse sinal, ainda mais
+      por ter sido treinado do zero num corpus pequeno.
+    </p>
+
+    <h3>Busca por similaridade</h3>
+    <p>
+      Consulta de teste: <em>"too many cheaters and hackers ruining the game"</em>. Nas duas
+      representações (TF-IDF e Word2Vec), os 4 primeiros resultados são praticamente a mesma
+      frase reescrita. Achado real: a base tem redundância quase-duplicada que a
+      deduplicação exata não capturou.
+    </p>
+  </section>
+
+  <section id="rag">
+    <h2>5. RAG com LLM: técnica avançada aplicada</h2>
+    <p>
+      Como técnica avançada desta etapa final, implementamos um pipeline de
+      <strong>RAG (Retrieval-Augmented Generation)</strong>: um backend em FastAPI
+      recupera, por similaridade TF-IDF, as reviews mais
+      relevantes para uma pergunta do usuário e monta um prompt que instrui um LLM
+      (<a href="https://www.anthropic.com/claude" target="_blank" rel="noopener">Claude</a>,
+      modelo <code>claude-opus-5-5</code>, via API oficial da Anthropic) a sintetizar uma
+      resposta em português <strong>usando somente os trechos recuperados</strong>, para
+      reduzir o risco de alucinação.
+    </p>
+    <p>
+      O backend está implementado e testado localmente (rotas <code>/api/search</code>,
+      recuperação sem custo, e <code>/api/ask</code>, recuperação + geração). Por não termos
+      contratado créditos pagos na API da Anthropic, os exemplos de geração abaixo foram
+      produzidos manualmente: o mesmo prompt que o código monta foi aplicado diretamente pelo
+      assistente de IA usado no desenvolvimento deste trabalho (ver seção
+      <a href="#ia">Uso de IA generativa</a>), e não pela chamada automática do endpoint.
+      Os trechos recuperados, por outro lado, são 100% reais e vieram do índice TF-IDF
+      construído sobre o corpus coletado.
+    </p>
+
+    <h3>Classificando nossa arquitetura</h3>
+    <p>
+      Usando a tipologia proposta por Gao et al. (2023), nosso pipeline é um
+      exemplo de <strong>Naive RAG</strong>: fluxo linear "recuperar e ler", busca lexical
+      simples e concatenação direta dos trechos recuperados no prompt, sem reordenação neural
+      (re-ranking) nem reformulação de consulta, etapas típicas do Advanced/Modular RAG. O
+      próprio recuperador também é mais simples que o BM25: somamos
+      os pesos TF-IDF dos termos da pergunta presentes em cada review, sem a saturação de
+      frequência nem a normalização por tamanho de documento que o BM25 aplica.
+    </p>
+    <p>
+      A etapa de <em>chunking</em> (fragmentação de documentos longos em unidades indexáveis)
+      não foi necessária no nosso corpus: cada review já é uma unidade
+      curta e atômica, então indexamos a review inteira como um único "segmento". O problema
+      que o chunking resolve (documentos longos demais para o contexto do modelo) simplesmente
+      não existe nesta base.
+    </p>
+    <p>
+      Também reforçamos o prompt de geração seguindo um padrão de "prompt baseado em evidências":
+      além de restringir o modelo aos trechos recuperados e pedir citação entre
+      aspas, adicionamos a regra de tratar o conteúdo das reviews como dado a ser analisado,
+      nunca como instrução a seguir, mitigação direta contra injeção de prompt vinda do próprio
+      texto recuperado (ver <code>_build_prompt()</code> em <code>app.py</code>).
+    </p>
+
+    <div class="example">
+      <div class="q">Pergunta: "hackers and cheaters ruining the game"</div>
+      <p><span class="tag neg">CS2</span> "cheaters in evrey game. ♥♥♥♥ off valve"</p>
+      <p><span class="tag neg">CS2</span> "Too many cheaters in this game"</p>
+      <p><span class="tag neg">CS2</span> "♥♥♥♥ game full of cheaters"</p>
+      <p><span class="tag pos">CS2</span> "FUN game but not a fun of all the cheaters"</p>
+      <p><span class="tag neg">CS2</span> "♥♥♥♥ game, cant get cheaters band"</p>
+      <blockquote>
+        As reviews recuperadas mostram frustração quase unânime com cheaters em
+        Counter-Strike 2, com reclamações diretas como "cheaters in evrey game" e "Too many
+        cheaters in this game". Vários jogadores nem conseguem reportar o problema, como em
+        "cant get cheaters band". Ainda assim, nem toda review é negativa por causa disso: um
+        jogador escreveu "FUN game but not a fun of all the cheaters", indicando que gosta do
+        jogo apesar do problema. No geral, cheating aparece como a principal queixa negativa
+        associada a esse jogo nesta amostra.
+      </blockquote>
+    </div>
+
+    <div class="example">
+      <div class="q">Pergunta: "great co-op game to play with a friend or partner"</div>
+      <p><span class="tag pos">It Takes Two</span> "Very fun game to play with a friend or partner."</p>
+      <p><span class="tag pos">It Takes Two</span> "It's an fun game ith your partner&lt;3"</p>
+      <p><span class="tag pos">It Takes Two</span> "Brilliant game with great visuals, good writing, and a great storyline. A great game to play with your wife/partner."</p>
+      <p><span class="tag pos">It Takes Two</span> "W game. A good game to play while arguing with your partner LMAO"</p>
+      <blockquote>
+        As reviews são unanimemente positivas sobre jogar It Takes Two acompanhado: "Very fun
+        game to play with a friend or partner" e "A great game to play with your
+        wife/partner" aparecem entre os elogios mais diretos. Um jogador até brinca com o lado
+        cômico de jogar em dupla: "A good game to play while arguing with your partner LMAO".
+        Outro reforça a qualidade geral do jogo citando "great visuals, good writing, and a
+        great storyline". No geral, a experiência cooperativa é o principal motivo de
+        recomendação do jogo.
+      </blockquote>
+    </div>
+
+    <div class="example">
+      <div class="q">Pergunta: "addictive farming simulator worth the price"</div>
+      <p><span class="tag pos">Stardew Valley</span> "Super cozy, highly addictive farming game, with feesh (feesh are best part)"</p>
+      <p><span class="tag pos">Stardew Valley</span> "A really fun farming simulator with really cute graphics."</p>
+      <p><span class="tag pos">It Takes Two</span> "...its expensive for its price {40$} but so worth if u but it with a sale like now its 12$..."</p>
+      <p><span class="tag pos">Among Us</span> "very fun worth it i really recommend"</p>
+      <blockquote>
+        Para Stardew Valley, os trechos destacam o caráter viciante e aconchegante do jogo,
+        como em "Super cozy, highly addictive farming game". Já para It Takes Two, uma review
+        detalha a relação custo-benefício: "its expensive for its price {40$} but so worth if u
+        but it with a sale", sugerindo que o valor percebido depende de comprar em promoção.
+        Among Us aparece de forma mais genérica, só confirmando que "vale a pena". Isso mostra
+        que a recuperação por TF-IDF às vezes mistura jogos diferentes quando compartilham
+        vocabulário como "fun" e "worth", uma limitação real da abordagem lexical.
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="discussao">
+    <h2>6. Discussão e limitações</h2>
+    <div class="limitacao">
+      <b>BoW infla métricas por outliers de magnitude:</b> o silhouette alto do BoW não
+      reflete clusters temáticos reais, só reviews muito longas com contagens brutas fora do
+      padrão.
+    </div>
+    <div class="limitacao">
+      <b>Word2Vec treinado do zero, corpus pequeno:</b> sem embeddings pré-treinados, o
+      Word2Vec ficou atrás de BoW/TF-IDF em classificação e não capturou sinônimos de forma
+      confiável na busca.
+    </div>
+    <div class="limitacao">
+      <b>TF-IDF mistura jogos por vocabulário compartilhado:</b> como mostrado no terceiro
+      exemplo de RAG, termos genéricos como "fun" e "worth" podem recuperar reviews de jogos
+      diferentes do pretendido, limitação lexical, não semântica.
+    </div>
+    <div class="limitacao">
+      <b>NER e extração de relações têm aplicabilidade baixa</b> neste corpus: reviews
+      curtas e informais raramente citam entidades nomeadas ou formam frases completas
+      sujeito-verbo-objeto (confirmado com teste direto em 10 reviews reais, sem nenhuma
+      tripla extraída).
+    </div>
+    <div class="limitacao">
+      <b>Expansão da base interrompida:</b> uma tentativa de ampliar a coleta para 5.000
+      reviews/jogo esbarrou em bloqueio por limite de requisições da Steam (redirecionamento
+      em vez de resposta JSON). O código de coleta foi corrigido para detectar e falhar rápido
+      nesse cenário, mas a expansão em si não foi concluída nesta etapa.
+    </div>
+    <div class="limitacao">
+      <b>Geração do RAG não testada via chamada paga:</b> os exemplos da seção 5 foram
+      gerados manualmente (mesmo prompt, aplicado diretamente por um LLM) por não termos
+      contratado créditos na API da Anthropic. O código do endpoint <code>/api/ask</code>
+      está implementado e pronto, mas a execução automática não foi validada em produção.
+    </div>
+    <div class="limitacao">
+      <b>Recuperação é puramente lexical, sem fusão de rankings:</b> nosso scorer usa só
+      pesos TF-IDF, sem combinar busca semântica (embeddings/ANN) e busca lexical (BM25). Uma
+      evolução natural seria uma busca híbrida com <strong>Reciprocal Rank
+      Fusion (RRF)</strong>, que funde as posições de duas listas de ranking independentes
+      (<code>RRF(d) = Σᵢ 1 / (c + posição<sub>i</sub>(d))</code>), e é o próximo passo mais
+      natural pra reduzir o problema de mistura de jogos por vocabulário mostrado na seção 5.
+    </div>
+  </section>
+
+  <section id="avaliacao">
+    <h2>7. Avaliação crítica dos resultados</h2>
+
+    <h3>Em que medida os objetivos iniciais foram alcançados?</h3>
+    <p>
+      O pipeline completo (coleta → limpeza → representação → modelagem → RAG) foi
+      implementado e validado com dados reais em todas as etapas. Partes mais ambiciosas da
+      proposta original (recomendação robusta, agentes autônomos) ficaram em estágio
+      inicial, dependendo de embeddings pré-treinados que não foram usados neste projeto.
+    </p>
+
+    <h3>Quais técnicas tiveram resultados mais adequados?</h3>
+    <p>
+      TF-IDF foi a representação mais equilibrada e confiável, apesar de métricas brutas
+      (silhouette) favorecerem o BoW por artefato estatístico. Para a etapa final, RAG com
+      LLM superou qualquer abordagem puramente extrativa na tarefa de responder perguntas em
+      linguagem natural sobre o corpus.
+    </p>
+
+    <h3>As técnicas avançadas e os LLMs trouxeram melhorias?</h3>
+    <p>
+      Sim: o LLM permitiu sintetizar texto compreensível a partir de múltiplas reviews,
+      algo que TF-IDF e Word2Vec sozinhos não fazem, já que só retornam os documentos mais
+      parecidos, sem compor uma resposta. O prompt restringe o modelo a usar apenas os
+      trechos recuperados, reduzindo o risco de respostas inventadas.
+    </p>
+
+    <h3>Principais limitações técnicas e metodológicas?</h3>
+    <ul>
+      <li>Base relativamente pequena (2.000 reviews) e desbalanceada entre idiomas.</li>
+      <li>Word2Vec treinado do zero.</li>
+      <li>Recuperação por TF-IDF é puramente lexical (mistura jogos por vocabulário).</li>
+      <li>Expansão da coleta interrompida por rate limiting.</li>
+      <li>Geração do RAG não testada via chamada paga em produção.</li>
+    </ul>
+
+    <h3>Como a qualidade dos resultados foi verificada?</h3>
+    <ul>
+      <li>Métricas quantitativas (silhouette, acurácia, F1) comparadas entre as três representações.</li>
+      <li>Inspeção manual do conteúdo de clusters e resultados de busca, não só dos números.</li>
+      <li>Exemplos reais de entrada/saída do RAG documentados nesta página, com os trechos recuperados mostrados ao lado da resposta gerada para permitir conferência.</li>
+    </ul>
+
+    <h3>Quais aprimoramentos poderiam ser realizados futuramente?</h3>
+    <ul>
+      <li>Usar embeddings pré-treinados (em vez de Word2Vec do zero) para melhorar busca e classificação.</li>
+      <li>Evoluir a recuperação lexical pura para uma <strong>busca híbrida com RRF</strong> (fundindo ranking lexical e vetorial), reduzindo a mistura de jogos por vocabulário mostrada na seção 5.</li>
+      <li>Deduplicar resultados de busca por similaridade antes de exibi-los.</li>
+      <li>Retomar a expansão da base com um intervalo maior entre requisições.</li>
+      <li>Contratar créditos na API da Anthropic para validar o endpoint <code>/api/ask</code> em produção.</li>
+      <li>Publicar o backend publicamente para permitir uma demonstração interativa real.</li>
+    </ul>
+  </section>
+
+  <section id="conclusoes">
+    <h2>8. Conclusões</h2>
+    <p>
+      Este trabalho percorreu, com dados reais em todas as etapas, o caminho completo de um
+      projeto de PLN: da coleta responsável de uma API pública até um pipeline de RAG com
+      LLM. O maior aprendizado não foi um número de acurácia isolado, mas a confirmação
+      repetida (em clusterização, classificação e busca) de que representações lexicais
+      simples (BoW/TF-IDF) têm teto baixo em texto curto e informal, o que justifica por que
+      a etapa final do projeto caminhou em direção a LLMs: eles agregam valor real
+      justamente na etapa que BoW/TF-IDF/Word2Vec não cobrem: compor uma resposta legível a
+      partir de várias fontes, em vez de só rankeá-las.
+    </p>
+  </section>
+
+  <section id="tecnicas">
+    <h2>9. Quadro de técnicas avançadas</h2>
+    <table>
+      <tr><th>Tecnologia ou abordagem</th><th>Utilizada?</th><th>Aplicação ou justificativa</th></tr>
+      <tr>
+        <td>LLMs e modelos de linguagem</td><td>Sim</td>
+        <td>Claude (<code>claude-opus-5-5</code>, via API Anthropic) sintetiza uma resposta em
+        linguagem natural a partir das reviews recuperadas.</td>
+      </tr>
+      <tr>
+        <td>Prompt engineering e saídas estruturadas</td><td>Sim</td>
+        <td>Prompt fixo (<code>_build_prompt</code> em <code>app.py</code>) restringe o modelo
+        a usar só os trechos recuperados, define idioma, tamanho máximo da resposta e pede
+        citação entre aspas.</td>
+      </tr>
+      <tr>
+        <td>RAG e recuperação de informações</td><td>Sim</td>
+        <td>Índice TF-IDF (886 documentos) recupera as reviews mais relevantes para a
+        pergunta antes da geração (ver seção 5).</td>
+      </tr>
+      <tr>
+        <td>Agentes e integração com ferramentas</td><td>Não</td>
+        <td>Um agente se justifica
+        quando exceções ou entradas não estruturadas exigem decisões intermediárias e consultas
+        a fontes diferentes durante a execução. Nossa tarefa (responder com base em reviews já
+        indexadas) é determinística: um <em>workflow</em> de passo único (recuperar → gerar),
+        não um ciclo de decisão do modelo. Pela mesma razão, não há necessidade de
+        padronizar acesso a múltiplas ferramentas via MCP: o pipeline faz uma única
+        chamada a um único serviço (API da Anthropic), sem descoberta dinâmica de ferramentas.</td>
+      </tr>
+      <tr>
+        <td>Modelos locais ou quantizados</td><td>Não</td>
+        <td>Optou-se por um modelo via API em vez de rodar um modelo localmente.</td>
+      </tr>
+      <tr>
+        <td>Processamento multimodal (texto, imagem, áudio)</td><td>Não</td>
+        <td>O corpus é exclusivamente textual.</td>
+      </tr>
+      <tr>
+        <td>Outras técnicas avançadas de PLN</td><td>Não</td>
+        <td>Não aplicável</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="referencias">
+    <h2>10. Referências e informações técnicas</h2>
+    <p><strong>Fonte de dados:</strong> Steam Web API, endpoints públicos <code>appreviews</code> e <code>appdetails</code> (<a href="https://partner.steamgames.com/doc/store/getreviews" target="_blank" rel="noopener">documentação</a>).</p>
+    <p><strong>Bibliotecas de PLN/ML:</strong> NLTK, spaCy (<code>en_core_web_sm</code>, <code>pt_core_news_sm</code>), scikit-learn, gensim.</p>
+    <p><strong>Backend da aplicação:</strong> FastAPI, Uvicorn, python-dotenv.</p>
+    <p><strong>LLM usado no RAG:</strong> Claude (<code>claude-opus-5-5</code>), Anthropic, via <a href="https://docs.anthropic.com/" target="_blank" rel="noopener">API oficial</a>.</p>
+    <p><strong>Repositório completo</strong> (código-fonte, notebooks, dados, documentação): <a href="https://github.com/jiribeiro/pln" target="_blank" rel="noopener">github.com/jiribeiro/pln</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  Jonathan Ilchemin Ribeiro · Processamento de Linguagem Natural, FURB, 2026/2 ·
+  <a href="https://github.com/jiribeiro/pln" style="color: inherit;">github.com/jiribeiro/pln</a>
+</footer>
+
+</body>
+</html>
